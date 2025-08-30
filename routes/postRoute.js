@@ -12,4 +12,6 @@ const auth = require("../middlewares/authMiddleware");
 router.post("/create", auth, createPost),
   router.get("/getAll", getAllPost),
   router.get("/getDetail/:id", getDetailPost),
-  router.put(
+  router.put("/update/:id", auth, updatePost),
+  router.delete("/delete/:id", auth, deletePost),
+  (module.exports = router);
