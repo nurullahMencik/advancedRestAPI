@@ -49,7 +49,7 @@ const loginUser = async (req, res) => {
 
     const token = jwt.sign({id:user._id},process.env.SECRET_TOKEN,{expiresIn:"1h"})
 
-    return res.status(400).json({ status:"OK", user,token });
+    return res.status(200).json({ status:"OK", user,token });
   } catch (error) {
     return res
       .status(400)
@@ -58,4 +58,5 @@ const loginUser = async (req, res) => {
 };
 
 module.exports = { registerUser, loginUser };
+
 
